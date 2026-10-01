@@ -299,9 +299,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid #39c5bb; outline-offs
 .menu button:hover, .menu button:active { color: #39c5bb; transition: color .5s; }
 .menu .social-icon { display: inline-block; font-size: 27px; line-height: .04167em; vertical-align: -.125em; }
 .social-icon svg { height: 1em; width: auto; fill: currentColor; overflow: visible; }
-.background-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; }
+.background-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; }
 .background-photo.ready { opacity: 1; }
+.background-photo.dissolve { animation: fade-in .5s ease; }
 .photo-error { position: absolute; top: 45%; width: 100%; text-align: center; }
+.photo-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+.left:hover .photo-nav, .photo-nav:focus-visible { opacity: 1; pointer-events: auto; }
+.photo-prev { left: 0; }
+.photo-next { right: 0; }
 /* Reproduce the subset of Animate.css used by the original page locally. */
 .animate { animation-duration: 1s; animation-fill-mode: both; }
 .fade-in { animation-name: fade-in; }
